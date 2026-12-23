@@ -13,7 +13,7 @@ Which loan applicants should a lender approve to earn the most profit? This proj
 | Approval rate | 66.1% |
 | Default rate among approved | 3.87% |
 
-Approving "all 61,503 applicants in the test set" (cut-off 0.95, 8.07% default rate) gives an estimated loss of ₹17.94 Cr.
+Approving all 61,503 applicants in the test set (cut-off 0.95, 8.07% default rate) gives an estimated loss of ₹17.94 Cr.
 
 A 0.45 cut-off earns almost the same (₹15.49 Cr) with a lower default rate of 3.55%, so a cautious lender may prefer it.
 
@@ -48,9 +48,9 @@ A 0.45 cut-off earns almost the same (₹15.49 Cr) with a lower default rate of 
 - Bureau history comes from a 500k-row sample, so most applicants have none.
 
 ## How to run
-
-Replace these placeholders in the code with your own database details:
-'''
-DB_USER=your_username
-DB_PASSWORD=your_password
-'''
+1. Download the Home Credit Default Risk data from Kaggle.
+2. Create a PostgreSQL database named `credit_risk`.
+3. Update the file paths in the load scripts.
+4. Set your database password (PowerShell): `$env:DB_PASSWORD="your_password"`
+5. Run `load_data.py`, `load_more.py` and `load_ext.py`.
+6. Run `07_feature_table.sql`, then `model.py` and `cutoff.py`.
